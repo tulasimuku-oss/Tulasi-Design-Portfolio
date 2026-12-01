@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -17,6 +16,7 @@ import { ProfileChatLauncher } from "@/components/ProfileChatLauncher";
 import { useProfileChatOpen } from "@/hooks/useProfileChatOpen";
 import { MotionReveal } from "@/components/MotionReveal";
 import { useIsMobileViewport } from "@/hooks/useIsMobileViewport";
+import { useScrollParallaxY } from "@/hooks/useScrollParallaxY";
 
 const HIGHLIGHTS = [
   "deep research",
@@ -152,6 +152,7 @@ export function HeroSection() {
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
   const useScrollMotion = !isMobile && !chatOpen;
+  const portraitParallaxY = useScrollParallaxY(0.2, useScrollMotion);
 
   return (
     <section
@@ -176,8 +177,8 @@ export function HeroSection() {
               </div>
             </FadeIn>
             <motion.div
-              className="hero-portrait-gif pointer-events-none hidden lg:block"
-              style={useScrollMotion ? { y: contentY } : { y: 0 }}
+              className="hero-portrait-gif pointer-events-none hidden lg:block will-change-transform"
+              style={{ y: portraitParallaxY }}
               aria-hidden
             >
               <div className="hero-portrait-gif__halftone" />
@@ -204,14 +205,18 @@ export function HeroSection() {
 
                 <div className="hero-bio-panel__actions">
                   <ProfileChatLauncher />
-                  <Link href="/work" className="hero-bio-panel__projects-link">
+                  <a
+                    href="/Tulasi%20Mukunda_CV.pdf"
+                    download="Tulasi Mukunda_CV.pdf"
+                    className="hero-bio-panel__projects-link"
+                  >
                     <span className="hero-bio-panel__cta-label hero-bio-panel__cta-label--full">
-                      View All Projects
+                      Download CV
                     </span>
                     <span className="hero-bio-panel__cta-label hero-bio-panel__cta-label--short">
-                      Projects
+                      CV
                     </span>
-                  </Link>
+                  </a>
                   <button
                     type="button"
                     onClick={() => setContactOpen(true)}

@@ -912,17 +912,17 @@ body.home-intro-active .profile-chat__floating {
 
 /* ── Isometric wireframe background ── */
 .iso-bg-base {
-  background:
-    radial-gradient(ellipse 80% 60% at 15% 15%, rgba(102, 103, 171, 0.55) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(139, 140, 199, 0.38) 0%, transparent 50%),
-    radial-gradient(ellipse 55% 45% at 75% 75%, rgba(102, 103, 171, 0.32) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(139, 140, 199, 0.28) 0%, transparent 45%),
-    linear-gradient(165deg, #1e1c42 0%, #12101f 42%, #0a0a0c 100%);
+  background: linear-gradient(165deg, #14132a 0%, #0e0d18 45%, var(--bg-deep) 100%);
 }
 
 .iso-grain {
   opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.iso-parallax-layer {
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .iso-object {
